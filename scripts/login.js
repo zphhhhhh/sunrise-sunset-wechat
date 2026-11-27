@@ -2,7 +2,8 @@
 
 /**
  * 扫码登录：弹出浏览器，用微信扫码登录公众号后台。
- * 登录态保存在持久化 profile（state/chrome-profile），browser 发布器复用它。
+ * 登录态保存在持久化 profile（state/chrome-profile），诊断脚本会复用它。
+ * 微信风控下每次 npm start 仍需重新扫码；本脚本主要用于诊断和排查。
  * 会严格校验登录是否真的成功（页面正文出现后台内容），避免保存无效状态。
  */
 
@@ -48,7 +49,7 @@ const profileDir = path.join(config.ROOT, 'state', 'chrome-profile');
 
   await page.waitForTimeout(2000);
   await context.storageState({ path: config.publisher.stateFile });
-  console.log('\n✅ 登录成功，登录态已保存。现在可以运行 `npm run once` 了。');
+  console.log('\n✅ 登录成功，登录态已保存。现在可以运行 `npm start` 生成并发布日报了。');
   await context.close();
 })().catch((e) => {
   console.error('登录失败:', e.message);

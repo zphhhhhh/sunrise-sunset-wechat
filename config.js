@@ -36,12 +36,9 @@ module.exports = {
   // 'none'     : 只生成内容不发布（本地预览 / 手动发）
   publisher: {
     type: process.env.PUBLISHER_TYPE || 'browser',
-    headless: process.env.HEADLESS !== 'false', // 首次登录需设为 false 弹出浏览器扫码
     stateFile: path.join(ROOT, 'state', 'auth-state.json'),
-    // 浏览器自动化：是否直接用「定时群发」设定次日 09:00（true）
-    // 注意：公众号后台定时群发最多提前 7 天，且个人号也支持
+    // 脚本只打开群发面板，具体定时时间由你在公众号后台手动选择
     useSchedulePublish: true,
-    scheduleDelayMinutes: 0, // 相对运行时刻的延迟；0 表示设定为当天 09:00 之外的最近整点
   },
 
   // ---------- 官方 API 凭据（企业认证号才需要）----------

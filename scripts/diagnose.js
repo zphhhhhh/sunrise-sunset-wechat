@@ -15,7 +15,7 @@ const { dumpDiagnosis, openEditor, publish } = require('../src/publisher/browser
 (async () => {
   const profileDir = path.join(config.ROOT, 'state', 'chrome-profile');
   if (!fs.existsSync(profileDir)) {
-    console.error('未找到浏览器登录态，请先运行 `npm run login` 扫码登录');
+    console.error('未找到浏览器登录态，请先运行 `npm start` 扫码登录（或直接 `npm run login`）');
     process.exit(1);
   }
 

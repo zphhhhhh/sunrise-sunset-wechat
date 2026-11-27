@@ -5,10 +5,11 @@
  *
  * 重要现实 1：微信公众号的「群发」最后一步需要管理员微信扫码确认，无法绕过。
  * 重要现实 2：微信对自动化浏览器有风控——关闭浏览器后 session 会被踢下线。
- *             因此必须由 daemon 常驻一个浏览器会话，本模块复用该会话发布。
+ *             因此每次 npm start 都建立新会话并复用它完成本次发布，跑完即关闭。
  *
- * 本发布器做到：填标题/作者/正文 -> 把封面图插入正文末尾 -> 存草稿 -> 打开定时群发设置。
+ * 本发布器做到：填标题/作者/正文 -> 把封面图插入正文末尾 -> 存草稿 -> 打开群发面板。
  * 封面需你在编辑器里手动「封面 → 从正文选择」设置；最后「扫码确认群发」也由你在手机上点一下。
+ * 群发面板只是打开，具体定时时间由你在后台手动选择（本模块不代填）。
  *
  * 若某步骤失败，会自动把页面结构 dump 到 output/diagnostics/diagnose-*.json 和 .png。
  */
@@ -286,7 +287,7 @@ async function fillBody(page, html) {
     await page.waitForTimeout(1500);
     const len = await currentLen();
     console.log(`[browser] 真粘贴后正文长度: ${len}`);
-    if (len >= Math.min(50, expected * 0.6)) {
+    if (len >= Math.max(50, expected * 0.6)) {
       console.log('[browser] 正文已通过剪贴板粘贴（样式保留）。');
       return true;
     }
@@ -307,7 +308,7 @@ async function fillBody(page, html) {
     await page.waitForTimeout(1500);
     const len = await currentLen();
     console.log(`[browser] 合成 paste 后正文长度: ${len}`);
-    if (len >= Math.min(50, expected * 0.6)) {
+    if (len >= Math.max(50, expected * 0.6)) {
       console.log('[browser] 正文已通过合成 paste 注入（样式保留）。');
       return true;
     }

@@ -8,7 +8,9 @@
     "preview": "node scripts/preview.js",
     "watch": "node scripts/watch.js",
     "check": "node scripts/check-env.js",
-    "diagnose": "node scripts/diagnose.js"
+    "login": "node scripts/login.js",
+    "diagnose": "node scripts/diagnose.js",
+    "test": "node --test test/*.test.js"
   },
   "dependencies": {
     "playwright": "^1.49.1"

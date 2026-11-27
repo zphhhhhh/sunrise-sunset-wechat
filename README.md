@@ -92,7 +92,7 @@ npm run preview
 
 ## 三、运行说明
 
-本项目为**手动单次运行 + 保留浏览器**设计：每次 `npm start` 生成一次图文，跑完后浏览器和终端保持打开，方便你手动完成发布。不需要 PM2 常驻或 cron 定时。
+本项目为**手动单次运行**设计：每次 `npm start` 生成一次图文，脚本跑完会自动关闭浏览器并退出。你随后在公众号后台（或手机「公众号助手」App）从草稿箱完成发布。不需要 PM2 常驻或 cron 定时。
 
 浏览器自动化需要图形界面，请在你本机的终端里运行（不是无界面的服务器）。时区保持 `Asia/Shanghai` 即可。
 
@@ -121,9 +121,9 @@ npm start
 | ------------------------------ | ------------------------ | --------------------- |
 | `city.name / lat / lng`        | 城市与坐标                  | 石家庄 38.0428, 114.5149 |
 | `publisher.type`               | 发布渠道                    | `browser`             |
-| `publisher.useSchedulePublish` | 是否打开定时群发面板            | `true`                |
+| `publisher.useSchedulePublish` | 是否打开群发/定时面板（时间由你手动选） | `true`                |
 
-> `scheduler` 相关配置已不再使用（改为手动执行）。`publisher.headless` 在个人号模式下固定为有界面（微信风控要求）。
+> `scheduler` 相关配置已不再使用（改为手动执行）。个人号模式强制使用有界面浏览器（微信风控要求），不再有 `headless` 配置项。
 
 改城市：只改 `config.js` 的 `city` 三行即可，其余全自动适配。
 
@@ -142,7 +142,7 @@ npm start
 
 ## 七、排障
 
-**登录态失效**：这是正常现象——每次跑完浏览器关闭后 session 会被微信踢掉。下次 `npm start` 重新扫码即可。
+**登录态失效**：这是正常现象——每次跑完浏览器关闭后 session 会被微信踢掉。下次 `npm start` 重新扫码即可。需要单独验证登录时，可运行 `npm run login`（脚本已提供）。
 
 **浏览器自动化某一步失败**：公众号后台 DOM 改版较频繁。打开 `output/diagnostics/browser-last-state.png` 看脚本停在哪一步，然后运行 `npm run diagnose` 生成 `output/diagnostics/diagnose-*.json`，把 JSON 和截图发我定位。若自动化不稳定，可用 `PUBLISHER_TYPE=none node src/index.js` 只生成图文，你手动复制发布。
 
