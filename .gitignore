@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+state/auth-state.json
+state/chrome-profile/
+state/access-token.json
+state/solar-cache.json
+output/*
+!output/.gitkeep
+preview/*
+!preview/.gitkeep
+logs/*
+!logs/.gitkeep
+.env

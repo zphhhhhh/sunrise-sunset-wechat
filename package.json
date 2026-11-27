@@ -1,0 +1,20 @@
+{
+  "name": "sunrise-sunset-wechat",
+  "version": "1.0.0",
+  "description": "石家庄日出日落公众号日报：手动执行抓取 → 生成图文 → 推送",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "preview": "node scripts/preview.js",
+    "watch": "node scripts/watch.js",
+    "check": "node scripts/check-env.js",
+    "diagnose": "node scripts/diagnose.js"
+  },
+  "dependencies": {
+    "playwright": "^1.49.1"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
